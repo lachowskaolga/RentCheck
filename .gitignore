@@ -1,3 +1,15 @@
+# Sekrety – nigdy do repozytorium (wzór bez wartości: .env.example)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Środowisko i pliki tymczasowe
 .venv/
 __pycache__/
+
+# Dane osobowe najemców
+attachments/
+web/data/
+*.log
