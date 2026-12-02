@@ -1,11 +1,27 @@
-# Konfiguracja Netlify: aplikacja Next.js jest w podfolderze web/,
-# a nie w głównym folderze repozytorium (tam jest backend w Pythonie).
+# Konfiguracja Netlify: publiczne DEMO panelu RentCheck.
+# Aplikacja Next.js jest w podfolderze web/, a nie w głównym folderze repozytorium
+# (tam jest backend w Pythonie).
+#
+# Demo to zwykła strona statyczna (next.config.ts -> output: "export" przy RENTCHECK_DEMO=true):
+# pokazuje wyłącznie fikcyjne dane testowe z web/demo/rentcheck.demo.json, wbudowane przy buildzie.
+# Prawdziwych danych (web/data/) na Netlify nie ma i nie są czytane. Nie potrzeba hasła ani serwera.
 [build]
   base = "web"              # tu Netlify uruchomi npm install i build
   command = "npm run build"
-  publish = ".next"         # ścieżka względem base, czyli web/.next
+  publish = "out"           # statyczna strona – ścieżka względem base, czyli web/out
 
-# Publiczne demo: panel pokazuje tylko fikcyjne dane testowe z web/demo/rentcheck.demo.json
-# i działa bez hasła. Prawdziwych danych (web/data/) na Netlify nie ma i nie są czytane.
 [build.environment]
   RENTCHECK_DEMO = "true"
+
+# Nagłówki bezpieczeństwa dla demo (w wersji serwerowej ustawia je web/next.config.ts)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Robots-Tag = "noindex, nofollow"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"

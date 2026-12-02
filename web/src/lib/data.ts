@@ -18,10 +18,11 @@ export const IS_DEMO = process.env.RENTCHECK_DEMO === "true";
 
 /** Czyta dane przy każdym żądaniu, bo Python może je w każdej chwili nadpisać. */
 export async function loadDashboardData(): Promise<DashboardData | null> {
-  await connection(); // nie prerenderujemy – dane zmieniają się poza Next.js
   if (IS_DEMO) {
+    // Demo to statyczna strona: dane wbudowane przy buildzie, bez czekania na żądanie
     return { ...(demoData as DashboardData), isDemo: true };
   }
+  await connection(); // nie prerenderujemy – dane zmieniają się poza Next.js
   try {
     return JSON.parse(readFileSync(DATA_FILE, "utf-8")) as DashboardData;
   } catch {

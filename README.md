@@ -200,9 +200,12 @@ Po zakończeniu pracy agentów wystarczy odświeżyć stronę.
 
 ### Demo na Netlify
 
+Demo: **https://rentcheckagents.netlify.app**
+
 Repozytorium zawiera `netlify.toml`: Netlify buduje aplikację z folderu `web/` w **trybie demo**
-(`RENTCHECK_DEMO=true`). Demo pokazuje wyłącznie fikcyjne dane testowe z `web/demo/rentcheck.demo.json`
-i działa bez logowania. Żeby odświeżyć demo po nowym przebiegu agentów **na danych testowych**:
+(`RENTCHECK_DEMO=true`) jako zwykłą stronę statyczną, bez serwera. Integracja Netlify z Next.js 16
+nie obsługiwała naszej wersji serwerowej (Partial Prerendering + `proxy`). Demo pokazuje wyłącznie
+fikcyjne dane testowe z `web/demo/rentcheck.demo.json` i działa bez logowania. Żeby odświeżyć demo po nowym przebiegu agentów **na danych testowych**:
 
 ```bash
 cp web/data/rentcheck.json web/demo/rentcheck.demo.json   # tylko dane testowe!

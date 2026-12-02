@@ -33,15 +33,27 @@ const securityHeaders = [
   ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
 ];
 
-const nextConfig: NextConfig = {
+const isDemo = process.env.RENTCHECK_DEMO === "true";
+
+// Wersja lokalna / docelowa: serwer Next.js (logowanie, limity, odczyt danych przy każdym żądaniu).
+const serverConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false, // nie zdradzamy, że to Next.js (mniej informacji dla atakującego)
-  // Tryb demo (netlify.toml): wartość wpisywana na stałe przy buildzie – działa też w proxy.ts
-  env: { RENTCHECK_DEMO: process.env.RENTCHECK_DEMO === "true" ? "true" : "false" },
+  env: { RENTCHECK_DEMO: "false" },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 
-export default nextConfig;
+// Publiczne demo (netlify.toml: RENTCHECK_DEMO=true): zwykła strona statyczna w folderze out/.
+// Dane testowe są wbudowane przy buildzie, więc demo nie potrzebuje serwera ani funkcji hostingu
+// (integracja Netlify z Next.js 16 nie obsługiwała naszego buildu serwerowego).
+// Nagłówki bezpieczeństwa dla demo ustawia netlify.toml ([[headers]]).
+const demoConfig: NextConfig = {
+  output: "export",
+  poweredByHeader: false,
+  env: { RENTCHECK_DEMO: "true" },
+};
+
+export default isDemo ? demoConfig : serverConfig;
