@@ -22,7 +22,7 @@ export default async function Dashboard() {
 
   return (
     <>
-      <Nav dateLabel={formatDate(data.today)} />
+      <Nav dateLabel={formatDate(data.today)} isDemo={data.isDemo} />
       <main id="top">
         <Apartments
           apartments={data.apartments}

@@ -198,6 +198,17 @@ Po zakończeniu pracy agentów wystarczy odświeżyć stronę.
 | `python rental_care.py export` | tylko eksport obecnego stanu do panelu, bez wywołań API |
 | `RENTCHECK_DEBUG=1 python rental_care.py` | pełne wyniki w terminalu (zawierają dane osobowe) |
 
+### Demo na Netlify
+
+Repozytorium zawiera `netlify.toml`: Netlify buduje aplikację z folderu `web/` w **trybie demo**
+(`RENTCHECK_DEMO=true`). Demo pokazuje wyłącznie fikcyjne dane testowe z `web/demo/rentcheck.demo.json`
+i działa bez logowania. Żeby odświeżyć demo po nowym przebiegu agentów **na danych testowych**:
+
+```bash
+cp web/data/rentcheck.json web/demo/rentcheck.demo.json   # tylko dane testowe!
+git add web/demo/rentcheck.demo.json && git commit -m "Aktualizacja demo" && git push
+```
+
 ---
 
 ## Scenariusze testowe

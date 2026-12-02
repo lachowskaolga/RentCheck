@@ -1,0 +1,776 @@
+{
+  "generated_at": "2026-12-02T14:56:13",
+  "today": "2026-11-30",
+  "current_period": "2026-11",
+  "owner": {
+    "name": "Olga"
+  },
+  "apartments": [
+    {
+      "id": "A1",
+      "address": "ul. Lipowa 5/12, Warszawa",
+      "tenant_name": "Jan Nowak",
+      "tenant_email": "jan.nowak@example.com",
+      "rent_price": 3800,
+      "due_day": 10,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3800,
+          "rent_price": 3800,
+          "missing": 0.0,
+          "paid_at": "2026-11-09",
+          "due_date": "2026-11-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3800,
+          "rent_price": 3800,
+          "missing": 0.0,
+          "paid_at": "2026-10-08",
+          "due_date": "2026-10-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3800,
+          "rent_price": 3800,
+          "missing": 0.0,
+          "paid_at": "2026-09-09",
+          "due_date": "2026-09-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3800,
+          "rent_price": 3800,
+          "missing": 0.0,
+          "paid_at": "2026-08-08",
+          "due_date": "2026-08-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3800.0,
+          "rent_price": 3800,
+          "missing": 0.0,
+          "paid_at": "2026-07-09",
+          "due_date": "2026-07-10",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M5",
+          "received_at": "2026-07-09T12:10:00",
+          "from_email": "jan.nowak@example.com",
+          "subject": "Czynsz lipiec",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "paid",
+          "reason": null,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "address": "ul. Klonowa 3/4, Warszawa",
+      "tenant_name": "Ewa Zielińska",
+      "tenant_email": "ewa.z@example.com",
+      "rent_price": 4200,
+      "due_day": 10,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "needs_review",
+          "reason": "unreadable_attachment",
+          "is_overdue": true,
+          "days_late": 20,
+          "amount_paid": 0,
+          "rent_price": 4200,
+          "missing": 4200.0,
+          "paid_at": null,
+          "due_date": "2026-11-10",
+          "owner_notified_at": "2026-11-30"
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4200,
+          "rent_price": 4200,
+          "missing": 0.0,
+          "paid_at": "2026-10-10",
+          "due_date": "2026-10-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4200,
+          "rent_price": 4200,
+          "missing": 0.0,
+          "paid_at": "2026-09-08",
+          "due_date": "2026-09-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4200.0,
+          "rent_price": 4200,
+          "missing": 0.0,
+          "paid_at": "2026-08-10",
+          "due_date": "2026-08-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4200,
+          "rent_price": 4200,
+          "missing": 0.0,
+          "paid_at": "2026-07-10",
+          "due_date": "2026-07-10",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M4",
+          "received_at": "2026-11-30T12:00:00",
+          "from_email": "ewa.z@example.com",
+          "subject": "Czynsz za listopad",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "needs_review",
+          "reason": "unreadable_attachment",
+          "notes": [
+            {
+              "title": "Potwierdzenie czynszu – brak kwoty",
+              "explanation": "Ewa Zielińska przesłała potwierdzenie wpłaty czynszu za listopad 2026 do mieszkania A2 (ul. Klonowa 3/4, Warszawa) z datą 2026-12-01. W przesłanym dokumencie oraz w mailu nie widnieje konkretna kwota wpłaty, podczas gdy oczekiwana kwota czynszu to 4200 zł.",
+              "suggested_action": "Proszę skontaktować się z Ewą Zielińską i poprosić o pełne potwierdzenie wpłaty ze wskazaną kwotą.",
+              "source": "agent",
+              "facts": {
+                "reason": "unreadable_attachment",
+                "period": "2026-11",
+                "from_email": "ewa.z@example.com",
+                "apartment_id": "A2",
+                "address": "ul. Klonowa 3/4, Warszawa",
+                "tenant_name": "Ewa Zielińska",
+                "matched_by": "email",
+                "sender_verified": true,
+                "attachment_file": "potwierdzenie_A2_2026.pdf",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Ewa Zielińska",
+                "attachment_title": "Czynsz 11/2026 Klonowa 3/4",
+                "attachment_date": "2026-12-01",
+                "amount_in_email": null,
+                "amount_on_confirmation": null,
+                "amounts_differ": false,
+                "expected": 4200,
+                "paid_now": null,
+                "total_paid": null,
+                "missing": null,
+                "excess": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "M6",
+          "received_at": "2026-08-10T19:45:00",
+          "from_email": "ewa.z@example.com",
+          "subject": "przelew",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "paid",
+          "reason": null,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "address": "ul. Brzozowa 18/2, Kraków",
+      "tenant_name": "Piotr Wiśniewski",
+      "tenant_email": "piotr.wisniewski@example.com",
+      "rent_price": 3500,
+      "due_day": 5,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "is_overdue": true,
+          "days_late": 25,
+          "amount_paid": 3400.0,
+          "rent_price": 3500,
+          "missing": 100.0,
+          "paid_at": "2026-11-27",
+          "due_date": "2026-11-05",
+          "owner_notified_at": "2026-11-30"
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3500,
+          "rent_price": 3500,
+          "missing": 0.0,
+          "paid_at": "2026-10-04",
+          "due_date": "2026-10-05",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3500,
+          "rent_price": 3500,
+          "missing": 0.0,
+          "paid_at": "2026-09-03",
+          "due_date": "2026-09-05",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3500,
+          "rent_price": 3500,
+          "missing": 0.0,
+          "paid_at": "2026-08-05",
+          "due_date": "2026-08-05",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3500,
+          "rent_price": 3500,
+          "missing": 0.0,
+          "paid_at": "2026-07-04",
+          "due_date": "2026-07-05",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M1",
+          "received_at": "2026-11-28T10:15:00",
+          "from_email": "piotr.wisniewski@example.com",
+          "subject": "Dopłata czynszu za listopad",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "notes": [
+            {
+              "title": "Niezgodność kwoty wpłaty czynszu",
+              "explanation": "Piotr Wiśniewski z ul. Brzozowej 18/2 w Krakowie wpłacił 400,00 PLN na poczet czynszu za listopad 2026, ale w mailu podał kwotę 500 zł. Brakuje 100 zł do pełnej wpłaty (oczekiwano 3500,00 PLN).",
+              "suggested_action": "Proszę skontaktować się z najemcą w celu wyjaśnienia rozbieżności i uzupełnienia brakującej kwoty.",
+              "source": "agent",
+              "facts": {
+                "reason": "amount_mismatch",
+                "period": "2026-11",
+                "from_email": "piotr.wisniewski@example.com",
+                "apartment_id": "A3",
+                "address": "ul. Brzozowa 18/2, Kraków",
+                "tenant_name": "Piotr Wiśniewski",
+                "matched_by": "email",
+                "sender_verified": true,
+                "attachment_file": "potwierdzenie_A3_2026-11_doplata.pdf",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Piotr Wiśniewski",
+                "attachment_title": "Dopłata czynsz 11/2026 Brzozowa 18/2",
+                "attachment_date": "2026-11-27",
+                "amount_in_email": "500 zł",
+                "amount_on_confirmation": "400,00 PLN",
+                "amounts_differ": true,
+                "expected": 3500.0,
+                "paid_now": 400.0,
+                "total_paid": 3400.0,
+                "missing": 100.0,
+                "excess": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "address": "ul. Dębowa 7/15, Gdańsk",
+      "tenant_name": "Katarzyna Lewandowska",
+      "tenant_email": "k.lewandowska@example.com",
+      "rent_price": 2900,
+      "due_day": 25,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "pending",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 0,
+          "rent_price": 2900,
+          "missing": 2900.0,
+          "paid_at": null,
+          "due_date": "2026-11-25",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 2900,
+          "rent_price": 2900,
+          "missing": 0.0,
+          "paid_at": "2026-10-24",
+          "due_date": "2026-10-25",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "needs_review",
+          "reason": "overpayment",
+          "is_overdue": true,
+          "days_late": 66,
+          "amount_paid": 2990.0,
+          "rent_price": 2900,
+          "missing": 0.0,
+          "paid_at": "2026-09-24",
+          "due_date": "2026-09-25",
+          "owner_notified_at": "2026-11-30"
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 2900,
+          "rent_price": 2900,
+          "missing": 0.0,
+          "paid_at": "2026-08-25",
+          "due_date": "2026-08-25",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 2900,
+          "rent_price": 2900,
+          "missing": 0.0,
+          "paid_at": "2026-07-24",
+          "due_date": "2026-07-25",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M7",
+          "received_at": "2026-09-24T08:30:00",
+          "from_email": "k.lewandowska@example.com",
+          "subject": "Czynsz wrzesień",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "needs_review",
+          "reason": "overpayment",
+          "notes": [
+            {
+              "title": "Nadpłata czynszu za wrzesień 2026",
+              "explanation": "Katarzyna Lewandowska wpłaciła 2990,00 PLN za mieszkanie A4 (ul. Dębowa 7/15, Gdańsk) za okres 09/2026, podczas gdy oczekiwana kwota wynosiła 2900,00 PLN. Nadpłata wynosi 90,00 PLN.",
+              "suggested_action": "Proszę sprawdzić czy nadpłata 90,00 PLN powinna zostać zwrócona najemcy lub zaliczona na kolejny okres czynszu.",
+              "source": "agent",
+              "facts": {
+                "reason": "overpayment",
+                "period": "2026-09",
+                "from_email": "k.lewandowska@example.com",
+                "apartment_id": "A4",
+                "address": "ul. Dębowa 7/15, Gdańsk",
+                "tenant_name": "Katarzyna Lewandowska",
+                "matched_by": "email",
+                "sender_verified": true,
+                "attachment_file": "potwierdzenie_A4_2026-09.pdf",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Katarzyna Lewandowska",
+                "attachment_title": "Czynsz 09/2026 Dębowa 7/15",
+                "attachment_date": "2026-09-24",
+                "amount_in_email": null,
+                "amount_on_confirmation": "2 990,00 PLN",
+                "amounts_differ": false,
+                "expected": 2900.0,
+                "paid_now": 2990.0,
+                "total_paid": 2990.0,
+                "missing": null,
+                "excess": 90.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "address": "ul. Sosnowa 22/9, Wrocław",
+      "tenant_name": "Tomasz Kamiński",
+      "tenant_email": "tomasz.kaminski@example.com",
+      "rent_price": 3200,
+      "due_day": 10,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "is_overdue": true,
+          "days_late": 20,
+          "amount_paid": 3100.0,
+          "rent_price": 3200,
+          "missing": 100.0,
+          "paid_at": "2026-11-30",
+          "due_date": "2026-11-10",
+          "owner_notified_at": "2026-11-30"
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3200.0,
+          "rent_price": 3200,
+          "missing": 0.0,
+          "paid_at": "2026-11-29",
+          "due_date": "2026-10-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "is_overdue": true,
+          "days_late": 81,
+          "amount_paid": 3000.0,
+          "rent_price": 3200,
+          "missing": 200.0,
+          "paid_at": "2026-12-01",
+          "due_date": "2026-09-10",
+          "owner_notified_at": "2026-11-30"
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3200.0,
+          "rent_price": 3200,
+          "missing": 0.0,
+          "paid_at": "2026-12-01",
+          "due_date": "2026-08-10",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 3200.0,
+          "rent_price": 3200,
+          "missing": 0.0,
+          "paid_at": "2026-12-01",
+          "due_date": "2026-07-10",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M9",
+          "received_at": "2026-12-01T21:20:00",
+          "from_email": "tomasz.kaminski@example.com",
+          "subject": "Zaległe czynsze lipiec-wrzesień",
+          "processed": true,
+          "attachments_count": 3,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "notes": [
+            {
+              "title": "Niewystarczająca wpłata czynszu za wrzesień",
+              "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, mieszkanie A5) wpłacił 3 000,00 PLN za okres wrzesień 2026, natomiast oczekiwana kwota wynosi 3 200,00 PLN. Brakuje 200,00 PLN.",
+              "suggested_action": "Proszę skontaktować się z najemcą Tomaszem Kamińskim w celu uzupełnienia brakującej kwoty 200,00 PLN.",
+              "source": "agent",
+              "facts": {
+                "reason": "amount_mismatch",
+                "period": "2026-09",
+                "from_email": "tomasz.kaminski@example.com",
+                "apartment_id": "A5",
+                "address": "ul. Sosnowa 22/9, Wrocław",
+                "tenant_name": "Tomasz Kamiński",
+                "matched_by": "email",
+                "sender_verified": true,
+                "attachment_file": "potwierdzenie_A5_2026-09.pdf",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Tomasz Kamiński",
+                "attachment_title": "Czynsz 09/2026 Sosnowa 22/9",
+                "attachment_date": "2026-12-01",
+                "amount_in_email": null,
+                "amount_on_confirmation": "3 000,00 PLN",
+                "amounts_differ": false,
+                "expected": 3200.0,
+                "paid_now": 3000.0,
+                "total_paid": 3000.0,
+                "missing": 200.0,
+                "excess": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "M3",
+          "received_at": "2026-11-30T09:05:00",
+          "from_email": "tkaminski.prywatny@example.com",
+          "subject": "Re: listopad",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "attachment_sender_name",
+          "sender_verified": false,
+          "status": "needs_review",
+          "reason": "amount_mismatch",
+          "notes": [
+            {
+              "title": "Niezgodność kwoty czynszu za listopad",
+              "explanation": "Tomasz Kamiński z ul. Sosnowej 22/9, Wrocław (mieszkanie A5) wpłacił w listopadzie 2026 kwotę 3 100,00 PLN, podczas gdy oczekiwana stawka to 3 200,00 PLN. Brakuje 100,00 PLN do pełnej zapłaty za okres 11/2026.",
+              "suggested_action": "Proszę skontaktować się z lokatorem w celu uzupełnienia brakującej kwoty 100,00 PLN.",
+              "source": "agent",
+              "facts": {
+                "reason": "amount_mismatch",
+                "period": "2026-11",
+                "from_email": "tkaminski.prywatny@example.com",
+                "apartment_id": "A5",
+                "address": "ul. Sosnowa 22/9, Wrocław",
+                "tenant_name": "Tomasz Kamiński",
+                "matched_by": "attachment_sender_name",
+                "sender_verified": false,
+                "attachment_file": "potwierdzenie_A5_2026-11.jpg",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Tomasz Kamiński",
+                "attachment_title": "Czynsz 11/2026",
+                "attachment_date": "2026-11-30",
+                "amount_in_email": null,
+                "amount_on_confirmation": "3 100,00 PLN",
+                "amounts_differ": false,
+                "expected": 3200.0,
+                "paid_now": 3100.0,
+                "total_paid": 3100.0,
+                "missing": 100.0,
+                "excess": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "M2",
+          "received_at": "2026-11-29T18:40:00",
+          "from_email": "tomasz.kaminski@example.com",
+          "subject": "Czynsz październik",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "paid",
+          "reason": null,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "address": "ul. Jesionowa 11/3, Poznań",
+      "tenant_name": "Magdalena Wójcik",
+      "tenant_email": "m.wojcik@example.com",
+      "rent_price": 4500,
+      "due_day": 1,
+      "history": [
+        {
+          "period": "2026-11",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4500,
+          "rent_price": 4500,
+          "missing": 0.0,
+          "paid_at": "2026-11-02",
+          "due_date": "2026-11-01",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-10",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4500,
+          "rent_price": 4500,
+          "missing": 0.0,
+          "paid_at": "2026-10-01",
+          "due_date": "2026-10-01",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-09",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4500,
+          "rent_price": 4500,
+          "missing": 0.0,
+          "paid_at": "2026-09-01",
+          "due_date": "2026-09-01",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-08",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4500,
+          "rent_price": 4500,
+          "missing": 0.0,
+          "paid_at": "2026-08-01",
+          "due_date": "2026-08-01",
+          "owner_notified_at": null
+        },
+        {
+          "period": "2026-07",
+          "status": "paid",
+          "reason": null,
+          "is_overdue": false,
+          "days_late": 0,
+          "amount_paid": 4500,
+          "rent_price": 4500,
+          "missing": 0.0,
+          "paid_at": "2026-07-01",
+          "due_date": "2026-07-01",
+          "owner_notified_at": null
+        }
+      ],
+      "messages": [
+        {
+          "id": "M8",
+          "received_at": "2026-07-02T07:55:00",
+          "from_email": "m.wojcik@example.com",
+          "subject": "Potwierdzenie lipiec",
+          "processed": true,
+          "attachments_count": 1,
+          "matched_by": "email",
+          "sender_verified": true,
+          "status": "needs_review",
+          "reason": "duplicate_payment",
+          "notes": [
+            {
+              "title": "Podwójna wpłata czynszu za lipiec 2026",
+              "explanation": "System wykrył duplikat wpłaty czynszu za okres 2026-07 od najemczyni Magdaleny Wójcik (ul. Jesionowa 11/3, Poznań, mieszkanie A6). Potwierdzenie wpłaty w kwocie 4 500,00 PLN zostało przesłane z adresu m.wojcik@example.com w dniu 2026-07-01.",
+              "suggested_action": "Sprawdź rejestr wpłat i potwierdź, czy czynsz za lipiec 2026 został już zakseptowany; jeśli tak, poproś najemczynię o informację dotyczącą drugiej transakcji.",
+              "source": "agent",
+              "facts": {
+                "reason": "duplicate_payment",
+                "period": "2026-07",
+                "from_email": "m.wojcik@example.com",
+                "apartment_id": "A6",
+                "address": "ul. Jesionowa 11/3, Poznań",
+                "tenant_name": "Magdalena Wójcik",
+                "matched_by": "email",
+                "sender_verified": true,
+                "attachment_file": "potwierdzenie_A6_2026-07.pdf",
+                "attachment_readable": true,
+                "attachment_error": null,
+                "attachment_sender": "Magdalena Wójcik",
+                "attachment_title": "Czynsz lipiec 2026",
+                "attachment_date": "2026-07-01",
+                "amount_in_email": null,
+                "amount_on_confirmation": "4 500,00 PLN",
+                "amounts_differ": false,
+                "expected": 4500,
+                "paid_now": null,
+                "total_paid": null,
+                "missing": null,
+                "excess": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatched_messages": []
+}

@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false, // nie zdradzamy, że to Next.js (mniej informacji dla atakującego)
+  // Tryb demo (netlify.toml): wartość wpisywana na stałe przy buildzie – działa też w proxy.ts
+  env: { RENTCHECK_DEMO: process.env.RENTCHECK_DEMO === "true" ? "true" : "false" },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

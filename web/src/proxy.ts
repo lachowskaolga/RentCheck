@@ -88,11 +88,15 @@ export function proxy(request: NextRequest) {
   const password = process.env.DASHBOARD_PASSWORD;
   const isProd = process.env.NODE_ENV === "production";
 
+  // Publiczne demo (RENTCHECK_DEMO=true w netlify.toml) pokazuje wyłącznie fikcyjne dane testowe
+  // (web/demo/), więc może działać bez hasła. Limit zapytań powyżej nadal obowiązuje.
+  const isDemo = process.env.RENTCHECK_DEMO === "true";
+
   if (!user || !password) {
-    if (isProd) {
+    if (isProd && !isDemo) {
       return textResponse(503, "Panel nie jest skonfigurowany: ustaw DASHBOARD_USER i DASHBOARD_PASSWORD.");
     }
-    return NextResponse.next(); // dev na 127.0.0.1 – bez logowania
+    return NextResponse.next(); // dev na 127.0.0.1 albo publiczne demo – bez logowania
   }
   if (isProd && password.length < MIN_PASSWORD_LENGTH) {
     return textResponse(503, `DASHBOARD_PASSWORD musi mieć co najmniej ${MIN_PASSWORD_LENGTH} znaków.`);

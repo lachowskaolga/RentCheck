@@ -73,6 +73,9 @@ Mail i załącznik pisze osoba trzecia, więc mogą zawierać próby sterowania 
 - **Nagłówki** (`web/next.config.ts`): Content-Security-Policy, X-Frame-Options, nosniff,
   Referrer-Policy, Permissions-Policy, HSTS (produkcja), noindex. Wyłączony `X-Powered-By`.
 - `web/src/lib/data.ts` ma `import "server-only"` – nie da się go przypadkiem użyć w przeglądarce.
+- **Publiczne demo (Netlify):** `netlify.toml` ustawia `RENTCHECK_DEMO=true`. Wtedy panel pokazuje
+  wyłącznie fikcyjne dane z `web/demo/rentcheck.demo.json` (wbudowane przy buildzie), nigdy nie czyta
+  `web/data/` i działa bez hasła. Do `web/demo/` wolno wkładać **tylko dane testowe**.
 
 ## 6. Do zrobienia przed wdrożeniem w internecie
 

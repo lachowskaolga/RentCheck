@@ -87,4 +87,5 @@ export interface DashboardData {
   owner: { name: string };
   apartments: Apartment[];
   unmatched_messages: UnmatchedMessage[];
+  isDemo?: boolean; // true = fikcyjne dane testowe (publiczne demo)
 }
