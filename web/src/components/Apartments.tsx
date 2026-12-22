@@ -3,18 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { Apartment, UnmatchedMessage } from "@/lib/types";
 import { currentRow } from "@/lib/format";
+import { formatPeriod } from "@/lib/i18n";
 import ApartmentCard from "./ApartmentCard";
 import DetailPanel from "./DetailPanel";
 import UnmatchedNotes from "./UnmatchedNotes";
+import { useLanguage } from "./LanguageProvider";
 
 type Filter = "all" | "needs_review" | "overdue" | "paid";
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "Wszystkie" },
-  { value: "needs_review", label: "Do sprawdzenia" },
-  { value: "overdue", label: "Zaległe" },
-  { value: "paid", label: "Opłacone" },
-];
+const FILTERS: Filter[] = ["all", "needs_review", "overdue", "paid"];
 
 // Filtr porównuje dokładnie ten status, który widać na karcie (bieżący miesiąc),
 // więc każde mieszkanie jest w jednym filtrze. Starsze problemy pokazuje linia "Wcześniej: …" na karcie.
@@ -27,10 +24,11 @@ interface ApartmentsProps {
   apartments: Apartment[];
   currentPeriod: string;
   unmatched: UnmatchedMessage[];
-  subtitle: string;
+  ownerName: string;
 }
 
-export default function Apartments({ apartments, currentPeriod, unmatched, subtitle }: ApartmentsProps) {
+export default function Apartments({ apartments, currentPeriod, unmatched, ownerName }: ApartmentsProps) {
+  const { lang, t } = useLanguage();
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
@@ -124,19 +122,21 @@ export default function Apartments({ apartments, currentPeriod, unmatched, subti
       <section className="apartments" id="apartments">
         <div className="section-head">
           <div>
-            <h1 className="section-head__title">Czynsze właściciela</h1>
-            <p className="section-head__subtitle">{subtitle}</p>
+            <h1 className="section-head__title">{t.pageTitle}</h1>
+            <p className="section-head__subtitle">
+              {formatPeriod(currentPeriod, lang)} · {ownerName}
+            </p>
           </div>
-          <div className="filters" role="group" aria-label="Filtr statusu">
+          <div className="filters" role="group" aria-label={t.filtersLabel}>
             {FILTERS.map((f) => (
               <button
-                key={f.value}
+                key={f}
                 type="button"
-                className={`filter ${filter === f.value ? "is-active" : ""}`}
-                aria-pressed={filter === f.value}
-                onClick={() => handleFilter(f.value)}
+                className={`filter ${filter === f ? "is-active" : ""}`}
+                aria-pressed={filter === f}
+                onClick={() => handleFilter(f)}
               >
-                {f.label}
+                {t.filters[f]}
               </button>
             ))}
           </div>
@@ -160,7 +160,7 @@ export default function Apartments({ apartments, currentPeriod, unmatched, subti
             />
           ))}
         </div>
-        {visible.length === 0 && <p className="empty">Brak mieszkań z tym statusem.</p>}
+        {visible.length === 0 && <p className="empty">{t.empty}</p>}
       </section>
 
       {selected && (

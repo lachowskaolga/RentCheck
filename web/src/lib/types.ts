@@ -37,11 +37,17 @@ export interface ReviewFacts {
   excess: number | null;
 }
 
-// Notatka dla właściciela, gdy wpłata wymaga sprawdzenia
-export interface ReviewNote {
+// Treść notatki w jednym języku
+export interface NoteText {
   title: string;
   explanation: string;
   suggested_action: string;
+}
+
+// Notatka dla właściciela, gdy wpłata wymaga sprawdzenia.
+// Pola główne = wersja polska, "en" = angielska (brak w danych sprzed wersji dwujęzycznej).
+export interface ReviewNote extends NoteText {
+  en?: NoteText;
   source: "agent" | "template"; // agent = napisał Claude, template = szablon w kodzie
   facts: ReviewFacts;
 }

@@ -95,6 +95,35 @@ button, a, [role="button"] { min-height: 44px; }
   white-space: nowrap;
 }
 
+/* prawa strona paska: przełącznik języka + data */
+.nav__right { display: flex; align-items: center; gap: 10px; }
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border-ink);
+  border-radius: 100px;
+}
+.lang-switch__btn {
+  min-height: 32px; /* razem z ramką i odstępem ~40px – na granicy, ale wygodne w pasku */
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.lang-switch__btn:hover { color: var(--ink); }
+.lang-switch__btn.is-active { background: var(--ink); color: var(--surface); }
+
+/* telefony: bez pigułki z datą, zostaje logo i przełącznik języka */
+@media (max-width: 479px) {
+  .nav__pill { display: none; }
+}
+
 /* ---------- SEKCJA KART ---------- */
 /* Sekcja zajmuje cały ekran pod górnym paskiem, a karty wypełniają resztę miejsca
    pod tytułem i filtrami. Dół karty: 12px (padding .cards) + 28px (tutaj) = 40px od dołu ekranu.

@@ -1,6 +1,7 @@
-import { STATUS_LABELS } from "@/lib/format";
 import type { PaymentStatus } from "@/lib/types";
+import { useLanguage } from "./LanguageProvider";
 
 export default function StatusChip({ status }: { status: PaymentStatus }) {
-  return <span className={`chip chip--${status}`}>{STATUS_LABELS[status]}</span>;
+  const { t } = useLanguage();
+  return <span className={`chip chip--${status}`}>{t.status[status]}</span>;
 }

@@ -1,16 +1,10 @@
 import type { AnimationEvent, CSSProperties, Ref } from "react";
 import type { Apartment } from "@/lib/types";
-import {
-  MATCHED_BY_LABELS,
-  formatDate,
-  formatMoney,
-  formatPeriod,
-  plural,
-  reasonLabel,
-  splitAddress,
-} from "@/lib/format";
+import { splitAddress } from "@/lib/format";
+import { formatDate, formatMoney, formatPeriod } from "@/lib/i18n";
 import StatusChip from "./StatusChip";
 import ReviewNoteBox from "./ReviewNoteBox";
+import { useLanguage } from "./LanguageProvider";
 
 interface DetailPanelProps {
   apartment: Apartment;
@@ -22,6 +16,7 @@ interface DetailPanelProps {
 }
 
 export default function DetailPanel({ apartment, closing, notchX, onClose, onClosed, ref }: DetailPanelProps) {
+  const { lang, t } = useLanguage();
   const { street, city } = splitAddress(apartment.address);
   const history = apartment.history;
 
@@ -44,7 +39,7 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
       id="apartment-detail"
       className={`detail ${closing ? "is-closing" : ""}`}
       onAnimationEnd={handleAnimationEnd}
-      aria-label={`Szczegóły mieszkania ${apartment.id}`}
+      aria-label={t.detailLabel(apartment.id)}
     >
       <div
         className="detail__notch"
@@ -64,40 +59,39 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
               </p>
             </div>
             <button type="button" className="detail__close" onClick={onClose}>
-              Zamknij ✕
+              {t.close} ✕
             </button>
           </div>
 
           {/* PODSUMOWANIE */}
           <div className="summary">
             <div className="tile tile--blue">
-              <small>Czynsz miesięczny</small>
-              <strong>{formatMoney(apartment.rent_price)}</strong>
+              <small>{t.monthlyRent}</small>
+              <strong>{formatMoney(apartment.rent_price, lang)}</strong>
             </div>
             <div className="tile" style={{ animationDelay: "60ms" }}>
-              <small>Wpłacono łącznie</small>
-              <strong>{formatMoney(totalPaid)}</strong>
+              <small>{t.totalPaid}</small>
+              <strong>{formatMoney(totalPaid, lang)}</strong>
             </div>
             <div className={`tile ${totalMissing > 0 ? "tile--accent" : ""}`} style={{ animationDelay: "120ms" }}>
-              <small>Do dopłaty</small>
-              <strong>{formatMoney(totalMissing)}</strong>
+              <small>{t.toPay}</small>
+              <strong>{formatMoney(totalMissing, lang)}</strong>
             </div>
             <div className="tile" style={{ animationDelay: "180ms" }}>
-              <small>Termin płatności</small>
-              <strong>do {apartment.due_day}.</strong>
+              <small>{t.paymentDue}</small>
+              <strong>{t.dueShort(apartment.due_day)}</strong>
             </div>
           </div>
           <p className="summary-note">
-            {plural(history.length, "okres", "okresy", "okresów")} · {paidCount} opłacone · {reviewCount} do
-            sprawdzenia · {overdueCount} zaległe
+            {t.summary(history.length, paidCount, reviewCount, overdueCount)}
           </p>
 
           <div className="detail__grid">
             {/* HISTORIA PŁATNOŚCI */}
             <div>
-              <h3 className="block-title">Historia płatności</h3>
+              <h3 className="block-title">{t.history}</h3>
               {history.length === 0 ? (
-                <p className="muted">Brak zapisanych płatności.</p>
+                <p className="muted">{t.noHistory}</p>
               ) : (
                 <ol className="history">
                   {history.map((row, i) => {
@@ -105,9 +99,9 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
                     return (
                       <li className="history__item" key={row.period} style={{ animationDelay: `${150 + i * 80}ms` }}>
                         <div>
-                          <div className="history__period">{formatPeriod(row.period)}</div>
+                          <div className="history__period">{formatPeriod(row.period, lang)}</div>
                           <div className="history__dates">
-                            Termin {formatDate(row.due_date)} · Wpłata {formatDate(row.paid_at)}
+                            {t.dueOn} {formatDate(row.due_date, lang)} · {t.paidOn} {formatDate(row.paid_at, lang)}
                           </div>
                         </div>
                         <StatusChip status={row.status} />
@@ -120,19 +114,19 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
                             />
                           </div>
                           <span className="progress__value">
-                            {formatMoney(row.amount_paid)} / {formatMoney(row.rent_price)}
+                            {formatMoney(row.amount_paid, lang)} / {formatMoney(row.rent_price, lang)}
                           </span>
                         </div>
 
                         {row.reason && (
-                          <p className="history__note history__note--warn">{reasonLabel(row.reason, row)}</p>
+                          <p className="history__note history__note--warn">{t.reason(row.reason, formatMoney(row.missing, lang))}</p>
                         )}
                         {row.is_overdue && (
                           <p className="history__note">
-                            {plural(row.days_late, "dzień", "dni", "dni")} po terminie
+                            {t.daysLate(row.days_late)} ·{" "}
                             {row.owner_notified_at
-                              ? ` · właściciel powiadomiony ${formatDate(row.owner_notified_at)}`
-                              : " · właściciel jeszcze nie powiadomiony"}
+                              ? t.ownerNotified(formatDate(row.owner_notified_at, lang))
+                              : t.ownerNotNotified}
                           </p>
                         )}
                       </li>
@@ -144,9 +138,9 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
 
             {/* KORESPONDENCJA */}
             <div>
-              <h3 className="block-title">Korespondencja</h3>
+              <h3 className="block-title">{t.correspondence}</h3>
               {apartment.messages.length === 0 ? (
-                <p className="muted">Brak wiadomości od najemcy.</p>
+                <p className="muted">{t.noMessages}</p>
               ) : (
                 <ul className="messages">
                   {apartment.messages.map((m, i) => (
@@ -156,25 +150,25 @@ export default function DetailPanel({ apartment, closing, notchX, onClose, onClo
                         {m.status && <StatusChip status={m.status} />}
                       </div>
                       <p className="message__meta">
-                        {formatDate(m.received_at)} {m.received_at.slice(11, 16)} · {m.from_email}
+                        {formatDate(m.received_at, lang)} {m.received_at.slice(11, 16)} · {m.from_email}
                       </p>
                       <div className="message__flags">
-                        {!m.processed && <span className="flag">nieprzetworzona</span>}
+                        {!m.processed && <span className="flag">{t.unprocessed}</span>}
                         {m.matched_by && (
                           <span className={`flag ${m.matched_by !== "email" ? "flag--warn" : ""}`}>
-                            dopasowano po: {MATCHED_BY_LABELS[m.matched_by] ?? m.matched_by}
+                            {t.matchedBy}: {t.matched[m.matched_by] ?? m.matched_by}
                           </span>
                         )}
-                        {m.sender_verified === false && <span className="flag flag--warn">nadawca niezweryfikowany</span>}
+                        {m.sender_verified === false && <span className="flag flag--warn">{t.senderUnverified}</span>}
                         {(m.attachments_count ?? 1) > 1 && (
                           <span className="flag">
-                            {plural(m.attachments_count, "załącznik", "załączniki", "załączników")}
-                            {(m.notes ?? []).length > 0 && ` · ${(m.notes ?? []).length} do sprawdzenia`}
+                            {t.attachments(m.attachments_count)}
+                            {(m.notes ?? []).length > 0 && ` · ${t.toReview((m.notes ?? []).length)}`}
                           </span>
                         )}
                         {/* przy jednym załączniku pokazujemy powód; przy kilku każdy ma własną notatkę */}
                         {m.reason && (m.attachments_count ?? 1) <= 1 && (
-                          <span className="flag flag--warn">{reasonLabel(m.reason)}</span>
+                          <span className="flag flag--warn">{t.reason(m.reason)}</span>
                         )}
                       </div>
                       {(m.notes ?? []).map((note, n) => (

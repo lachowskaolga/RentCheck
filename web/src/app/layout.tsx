@@ -7,8 +7,8 @@ const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "RentCheck – czynsze",
-  description: "Kontrola wpłat czynszu",
+  title: "RentCheck",
+  description: "Kontrola wpłat czynszu · Rent payment tracking",
 };
 
 export const viewport: Viewport = {

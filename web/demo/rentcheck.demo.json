@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T14:56:13",
+  "generated_at": "2026-12-22T16:45:51",
   "today": "2026-11-30",
   "current_period": "2026-11",
   "owner": {
@@ -184,9 +184,14 @@
           "reason": "unreadable_attachment",
           "notes": [
             {
-              "title": "Potwierdzenie czynszu – brak kwoty",
-              "explanation": "Ewa Zielińska przesłała potwierdzenie wpłaty czynszu za listopad 2026 do mieszkania A2 (ul. Klonowa 3/4, Warszawa) z datą 2026-12-01. W przesłanym dokumencie oraz w mailu nie widnieje konkretna kwota wpłaty, podczas gdy oczekiwana kwota czynszu to 4200 zł.",
-              "suggested_action": "Proszę skontaktować się z Ewą Zielińską i poprosić o pełne potwierdzenie wpłaty ze wskazaną kwotą.",
+              "title": "Brak kwoty w potwierdzeniu wpłaty",
+              "explanation": "Otrzymaliśmy potwierdzenie wpłaty czynszu za listopad 2026 od Ewy Zielińskiej (ul. Klonowa 3/4, Warszawa) z daty 2026-12-01, ale dokument nie zawiera informacji o wysokości przesłanej kwoty. Oczekiwana wpłata to 4200 zł.",
+              "suggested_action": "Proszę skontaktować się z najemcą Ewą Zielińską i poprosić o uzupełnione potwierdzenie z widoczną kwotą wpłaty.",
+              "en": {
+                "title": "Missing amount in payment confirmation",
+                "explanation": "We received a rent payment confirmation for November 2026 from Ewa Zielińska (ul. Klonowa 3/4, Warszawa) dated 2026-12-01, but the document does not show the payment amount. The expected payment is 4200 PLN.",
+                "suggested_action": "Please contact tenant Ewa Zielińska and request a completed confirmation document with the payment amount visible."
+              },
               "source": "agent",
               "facts": {
                 "reason": "unreadable_attachment",
@@ -319,8 +324,13 @@
           "notes": [
             {
               "title": "Niezgodność kwoty wpłaty czynszu",
-              "explanation": "Piotr Wiśniewski z ul. Brzozowej 18/2 w Krakowie wpłacił 400,00 PLN na poczet czynszu za listopad 2026, ale w mailu podał kwotę 500 zł. Brakuje 100 zł do pełnej wpłaty (oczekiwano 3500,00 PLN).",
-              "suggested_action": "Proszę skontaktować się z najemcą w celu wyjaśnienia rozbieżności i uzupełnienia brakującej kwoty.",
+              "explanation": "Piotr Wiśniewski (ul. Brzozowa 18/2, Kraków, mieszkanie A3) wysłał potwierdzenie wpłaty z dnia 2026-11-27. W mailu podana kwota to 500 zł, jednak na potwierdzeniu dopłaty figura 400,00 PLN. Łącznie w listopadzie 2026 r. wpłacono 3400 zł, podczas gdy oczekiwana kwota wynosi 3500 zł.",
+              "suggested_action": "Proszę skontaktować się z Piotrem Wiśniewskim w celu wyjaśnienia rozbieżności i ustalenia, czy brakującą kwotę 100 zł zostanie dopłacona.",
+              "en": {
+                "title": "Rent payment amount mismatch",
+                "explanation": "Piotr Wiśniewski (ul. Brzozowa 18/2, Kraków, apartment A3) submitted a payment confirmation dated 2026-11-27. The amount stated in the email is 500 zł, but the confirmation document shows 400,00 PLN. The total paid in November 2026 is 3400 zł, whereas the expected amount is 3500 zł.",
+                "suggested_action": "Please contact Piotr Wiśniewski to clarify the discrepancy and confirm whether the missing amount of 100 zł will be paid."
+              },
               "source": "agent",
               "facts": {
                 "reason": "amount_mismatch",
@@ -440,8 +450,13 @@
           "notes": [
             {
               "title": "Nadpłata czynszu za wrzesień 2026",
-              "explanation": "Katarzyna Lewandowska wpłaciła 2990,00 PLN za mieszkanie A4 (ul. Dębowa 7/15, Gdańsk) za okres 09/2026, podczas gdy oczekiwana kwota wynosiła 2900,00 PLN. Nadpłata wynosi 90,00 PLN.",
-              "suggested_action": "Proszę sprawdzić czy nadpłata 90,00 PLN powinna zostać zwrócona najemcy lub zaliczona na kolejny okres czynszu.",
+              "explanation": "Katarzyna Lewandowska (ul. Dębowa 7/15, Gdańsk, mieszkanie A4) wpłaciła 2 990,00 PLN za czynsz za okres 2026-09, natomiast oczekiwana kwota to 2 900,00 PLN. Nadpłata wynosi 90,00 PLN.",
+              "suggested_action": "Proszę sprawdzić potwierdzenie przesłane przez najemcę (potwierdzenie_A4_2026-09.pdf z dnia 2026-09-24) i rozstrzygnąć, czy zwrócić nadpłatę, czy zaliczić ją na poczet następnego okresu.",
+              "en": {
+                "title": "Rent overpayment for September 2026",
+                "explanation": "Katarzyna Lewandowska (ul. Dębowa 7/15, Gdańsk, apartment A4) paid 2 990,00 PLN for rent in period 2026-09, while the expected amount was 2 900,00 PLN. The overpayment is 90,00 PLN.",
+                "suggested_action": "Please review the confirmation submitted by the tenant (potwierdzenie_A4_2026-09.pdf dated 2026-09-24) and decide whether to refund the overpayment or credit it towards the next period."
+              },
               "source": "agent",
               "facts": {
                 "reason": "overpayment",
@@ -560,9 +575,14 @@
           "reason": "amount_mismatch",
           "notes": [
             {
-              "title": "Niewystarczająca wpłata czynszu za wrzesień",
-              "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, mieszkanie A5) wpłacił 3 000,00 PLN za okres wrzesień 2026, natomiast oczekiwana kwota wynosi 3 200,00 PLN. Brakuje 200,00 PLN.",
-              "suggested_action": "Proszę skontaktować się z najemcą Tomaszem Kamińskim w celu uzupełnienia brakującej kwoty 200,00 PLN.",
+              "title": "Niewystarczająca wpłata czynszu za IX 2026",
+              "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, apartament A5) wpłacił 3 000,00 PLN za wrzesień 2026, jednak oczekiwana kwota wynosi 3 200,00 PLN. Brakuje 200,00 PLN.",
+              "suggested_action": "Proszę sprawdzić, czy brakująca kwota 200,00 PLN zostanie dopłacona, czy też wymagana stawka wymaga weryfikacji.",
+              "en": {
+                "title": "Insufficient rent payment for IX 2026",
+                "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, apartment A5) paid 3 000,00 PLN for September 2026, but the expected amount is 3 200,00 PLN. The difference is 200,00 PLN short.",
+                "suggested_action": "Please verify whether the missing amount of 200,00 PLN will be paid or if the required rate needs to be reviewed."
+              },
               "source": "agent",
               "facts": {
                 "reason": "amount_mismatch",
@@ -604,9 +624,14 @@
           "reason": "amount_mismatch",
           "notes": [
             {
-              "title": "Niezgodność kwoty czynszu za listopad",
-              "explanation": "Tomasz Kamiński z ul. Sosnowej 22/9, Wrocław (mieszkanie A5) wpłacił w listopadzie 2026 kwotę 3 100,00 PLN, podczas gdy oczekiwana stawka to 3 200,00 PLN. Brakuje 100,00 PLN do pełnej zapłaty za okres 11/2026.",
-              "suggested_action": "Proszę skontaktować się z lokatorem w celu uzupełnienia brakującej kwoty 100,00 PLN.",
+              "title": "Niedobór czynszu za listopad",
+              "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, mieszkanie A5) przesłał potwierdzenie wpłaty z dnia 2026-11-30 na kwotę 3 100,00 PLN. Oczekiwana wysokość czynszu za okres 2026-11 to 3 200,00 PLN. Brakuje 100,00 PLN.",
+              "suggested_action": "Proszę sprawdzić notatkę od Tomasza Kamińskiego lub skontaktować się z nim, aby uzupełnić brakującą kwotę.",
+              "en": {
+                "title": "Rent shortfall for November",
+                "explanation": "Tomasz Kamiński (ul. Sosnowa 22/9, Wrocław, apartment A5) submitted a payment confirmation dated 2026-11-30 in the amount of 3 100,00 PLN. The expected rent for the period 2026-11 is 3 200,00 PLN. The difference is 100,00 PLN.",
+                "suggested_action": "Please verify the note from Tomasz Kamiński or contact him to settle the missing amount."
+              },
               "source": "agent",
               "facts": {
                 "reason": "amount_mismatch",
@@ -738,9 +763,14 @@
           "reason": "duplicate_payment",
           "notes": [
             {
-              "title": "Podwójna wpłata czynszu za lipiec 2026",
-              "explanation": "System wykrył duplikat wpłaty czynszu za okres 2026-07 od najemczyni Magdaleny Wójcik (ul. Jesionowa 11/3, Poznań, mieszkanie A6). Potwierdzenie wpłaty w kwocie 4 500,00 PLN zostało przesłane z adresu m.wojcik@example.com w dniu 2026-07-01.",
-              "suggested_action": "Sprawdź rejestr wpłat i potwierdź, czy czynsz za lipiec 2026 został już zakseptowany; jeśli tak, poproś najemczynię o informację dotyczącą drugiej transakcji.",
+              "title": "Duplikat wpłaty czynszu – lipiec 2026",
+              "explanation": "W systemie zarejestrowana została duplikatowa wpłata czynszu za okres lipiec 2026 od Magdaleny Wójcik (ul. Jesionowa 11/3, Poznań, mieszkanie A6). Potwierdzenie wpłaty wskazuje kwotę 4 500,00 PLN.",
+              "suggested_action": "Proszę sprawdzić historię rachunków najemcy i potwierdzić, czy czynsz za lipiec 2026 został faktycznie zapłacony dwa razy, aby ewentualnie zwrócić nadpłatę.",
+              "en": {
+                "title": "Duplicate rent payment – July 2026",
+                "explanation": "A duplicate rent payment for July 2026 has been registered in the system from Magdalena Wójcik (ul. Jesionowa 11/3, Poznań, apartment A6). The payment confirmation indicates an amount of 4 500,00 PLN.",
+                "suggested_action": "Please check the tenant's payment history and confirm whether the rent for July 2026 was indeed paid twice, so you can arrange a refund if necessary."
+              },
               "source": "agent",
               "facts": {
                 "reason": "duplicate_payment",

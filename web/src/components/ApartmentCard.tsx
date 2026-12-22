@@ -1,7 +1,9 @@
 import type { Ref } from "react";
 import type { Apartment } from "@/lib/types";
-import { apartmentIssues, currentRow, formatMoney, formatPeriod, splitAddress } from "@/lib/format";
+import { apartmentIssues, currentRow, splitAddress } from "@/lib/format";
+import { formatMoney, formatPeriod, noteText } from "@/lib/i18n";
 import StatusChip from "./StatusChip";
+import { useLanguage } from "./LanguageProvider";
 
 interface ApartmentCardProps {
   apartment: Apartment;
@@ -13,16 +15,18 @@ interface ApartmentCardProps {
 }
 
 export default function ApartmentCard({ apartment, currentPeriod, index, selected, onSelect, ref }: ApartmentCardProps) {
+  const { lang, t } = useLanguage();
   const row = currentRow(apartment, currentPeriod);
   const { street, city } = splitAddress(apartment.address);
   // Najnowsza notatka agenta (maile są posortowane od najnowszego)
   const note = apartment.messages.flatMap((m) => m.notes ?? [])[0] ?? null;
+  const text = note ? noteText(note, lang) : null;
   // Problemy z wcześniejszych miesięcy – wyjaśniają, czemu karta jest w filtrze,
   // mimo że status bieżącego miesiąca jest inny.
   const { olderReview, olderOverdue } = apartmentIssues(apartment, currentPeriod);
   const olderParts = [
-    olderOverdue > 0 && `${olderOverdue} zaległe`,
-    olderReview > 0 && `${olderReview} do sprawdzenia`,
+    olderOverdue > 0 && t.olderOverdue(olderOverdue),
+    olderReview > 0 && t.olderReview(olderReview),
   ].filter(Boolean);
 
   return (
@@ -36,10 +40,12 @@ export default function ApartmentCard({ apartment, currentPeriod, index, selecte
       aria-controls="apartment-detail"
     >
       <span className="card__top">
-        <span className="card__period">{row ? formatPeriod(row.period) : "brak płatności"}</span>
+        <span className="card__period">{row ? formatPeriod(row.period, lang) : t.noPayments}</span>
         {row && <StatusChip status={row.status} />}
         {olderParts.length > 0 && (
-          <span className="card__older">Wcześniej: {olderParts.join(" · ")}</span>
+          <span className="card__older">
+            {t.earlier}: {olderParts.join(" · ")}
+          </span>
         )}
       </span>
 
@@ -47,10 +53,10 @@ export default function ApartmentCard({ apartment, currentPeriod, index, selecte
       {note && (
         <span className="card__note">
           <span className="card__note-label">
-            {note.source === "agent" ? "✦ Notatka agenta AI" : "Notatka automatyczna"}
+            {note.source === "agent" ? t.cardNoteAgent : t.cardNoteTemplate}
           </span>
-          <span className="card__note-title">{note.title}</span>
-          <span className="card__note-text">{note.explanation}</span>
+          <span className="card__note-title">{text?.title}</span>
+          <span className="card__note-text">{text?.explanation}</span>
         </span>
       )}
 
@@ -62,18 +68,18 @@ export default function ApartmentCard({ apartment, currentPeriod, index, selecte
       <span className="card__extra">
         <span className="card__extra-inner">
           <span className="card__fact">
-            <span>Najemca</span>
+            <span>{t.tenant}</span>
             <strong>{apartment.tenant_name}</strong>
           </span>
           <span className="card__fact">
-            <span>Termin</span>
-            <strong>do {apartment.due_day}. dnia miesiąca</strong>
+            <span>{t.due}</span>
+            <strong>{t.dueDay(apartment.due_day)}</strong>
           </span>
           {row && (
             <span className="card__fact">
-              <span>Wpłacono</span>
+              <span>{t.paid}</span>
               <strong>
-                {formatMoney(row.amount_paid)} / {formatMoney(row.rent_price)}
+                {formatMoney(row.amount_paid, lang)} / {formatMoney(row.rent_price, lang)}
               </strong>
             </span>
           )}
@@ -82,8 +88,8 @@ export default function ApartmentCard({ apartment, currentPeriod, index, selecte
 
       <span className="card__bottom">
         <span className="card__rent">
-          <small>Czynsz</small>
-          {formatMoney(apartment.rent_price)}
+          <small>{t.rent}</small>
+          {formatMoney(apartment.rent_price, lang)}
         </span>
         <span className="card__arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
